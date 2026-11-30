@@ -581,44 +581,42 @@ MyAlterEgo:string="asdsa"
 Formatting := "My name is {MyName} but my alter ego is {MyAlterEgo}."
 ```
 
-Interpolation works for any value that has a `ToString()` function in scope.
+Interpolation 은 범위 내에 `ToString()` function 을 갖추고 있는 어떤 값에 대해서도 잘 작동합니다.
 
-Write literal characters with single quotes. The type depends on
-whether the character falls within the ASCII range (`U+0000`–`U+007F`)
-or not:
+문자를 문자 그대로 입력하려면 따옴표로 감싸는 방식으로 쓰면 됩니다. 이렇게 쓴 경우의 자료형은 그 문자가 ASCII 범위(`U+0000`–`U+007F`)에 들어가는지 아닌지에 따라 달라집니다 :
 
-- `'e'` has type `char`,
-- `'é'` has type `char32`.
+- `'e'` 는 `char` 자료형이 되고,
+- `'é'` 는 `char32` 자료형이 됩니다.
 
 <!--versetest-->
 <!-- 34 -->
 ```verse
-A :char = 'e'                       # ok
-B :char32 = 'é'                     # ok
-# C :char = 'é'                     # error: type of 'é' is char32
-# D :char32 = 'e'                   # error: type of 'e' is char
+A :char = 'e'                       # 정상
+B :char32 = 'é'                     # 정상
+# C :char = 'é'                     # 에러 : 'é' 의 자료형은 char32 입니다
+# D :char32 = 'e'                   # 에러 : 'e' 의 자료형은 char 입니다
 ```
 
-Character literals can also be written using numeric escape sequences:
+문자 literals 는 숫자 escape sequences[^EscapeSequences] 로도 표현할 수 있습니다 :
 
 <!--versetest-->
 <!-- 35 -->
 ```verse
-E :char = 0o65                      # ok; same as 'e'
-F :char32 = 0u00E9                  # ok; same as 'é'
+E :char = 0o65                      # 정상; 'e' 와 같습니다
+F :char32 = 0u00E9                  # 정상; 'é' 와 같습니다
 ```
 
-- `char` represents a single UTF-8 code unit (one byte, `0oXX`).
-- `char32` represents a full Unicode code point (`0uXXXXX`).
+- `char` 는 UTF-8 code unit 1 단위를 말합니다 (1 byte, `0oXX`).
+- `char32` 는 Unicode code point 1 단위 전체를 말합니다 (`0uXXXXX`).
 
-Hex notation:
+16진수 표기법 :
 
-- `0oXX` for `char`: two hex digits (0o00 to 0off)
-- `0uXXXXX` for `char32`: up to six hex digits (0u00000 to 0u10ffff)
+- `char` 에는 `0oXX` 를 씁니다 : 16 진수 숫자 2 개 (0o00 to 0off)
+- `char32` 에는 `0uXXXXX` 를 씁니다: 최대 16 진수 숫자 6 개 (0u00000 to 0u10ffff)
 
-Unlike some languages, Verse does not allow implicit conversion between characters and integers.
+다른 언어들과 달리, Verse 는 문자와 숫자(정수) 사이의 암묵적 변환을 허용하지 않습니다.
 
-**Character escape sequences** work in both character and string literals:
+**문자 escape sequences** 는 문자와 문자열 literals 모두에 대해 작동합니다 :
 
 | Escape | Meaning | Codepoint |
 |--------|---------|-----------|
@@ -1331,3 +1329,4 @@ box(t:type) := class:
 [^Guard]: 가드. 조건문에서, 조건의 성립 여부를 확인하는 표현식을 말합니다. 예를 들어, if (Health > 0): Print("Alive") 라는 조건문이 있다면, Health > 0 부분이 guard 입니다.
 [^CodePoint]: Unicode 에서, 각각의 문자에 부여한 고유한 숫자 값을 말합니다. 예를 들어, 글자 'A' 의 code point 는 U+0041 이고, '가' 의 code point 는 U+AC00 입니다. 이러한 code point 를 실제 메모리에 저장하려면 바이트(Byte) 단위로 인코딩해야 하는데, UTF-8 이 이를 위한 대표적인 인코딩 방식입니다. UTF-8 은 Code Point의 크기에 따라 1~4바이트를 사용해서 저장합니다. 예를 들어, U+0041 를 저장하려면 1 바이트가 필요하고, U+AC00 을 저장하려면 3 바이트가 필요합니다. 그리고 이때 UTF-8 이 저장을 위해 사용하는 기본 단위인 '1 바이트' 가 곧 UTF-8 의 Code Unit 입니다. (참고로, 모든 인코딩 방식에서의 Code Unit 이 1 바이트인 것은 아닙니다. 예를 들어, UTF-16 인코딩 방식에서의 Code Unit 은 2 바이트 입니다.)
 [^StringInterpolation]: 문자열 보간. 문자열 안에 변수나 표현식의 값을 삽입하여 문자열을 완성하는 것을 말합니다.
+[^EscapeSequences]: 이스케이프 시퀀스. 문자열이나 문자 리터럴 안에서 일반적인 문자 입력 방식으로 표현하기 어려운 문자를 특별한 기호 조합으로 나타내는 표기법을 말합니다. 예를 들어, \n 은 줄바꿈을, \t 는 탭 입력을 의미합니다. 다른 언어에서는 보통 역슬래시(\) 를 접두사로 사용해 표현하지만, Verse 의 숫자 escape sequences 의 경우 아래의 예와 같이 '0o' (8진수 숫자 접두사) 또는 '0u' (유니코드 code point 접두사) 를 쓰고 있습니다.
