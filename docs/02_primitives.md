@@ -645,16 +645,9 @@ Quote := '\"'
 Brace := '\{'
 ```
 
-Strings can be compared using the failable operators `=` (equality)
-and `<>` (inequality). Comparison is done by code point, and is case
-sensitive.  Equality depends on exact code unit sequences, not visual
-appearance. Unicode allows multiple encodings for the same abstract
-character. For example, `"é"` may appear as the single code point
-`{0u00E9}`, or as the two-code-point sequence `"e"` (`{0u0065}`) plus
-a combining accent (`{0u0301}`). These two strings look the same, but
-they are not equal in Verse.
+문자열은 실패할 수 있는 operator 인 `=` (동등함) 과 `<>` (상이함) 을 써서 비교할 수 있습니다. 비교구문은 code point 단위로 작동하고, 대소문자를 구분합니다. 동등성은 code unit 의 나열이 실제로 같은가에 달려있고, 시각적으로 드러나는 모습에 달려있지 않습니다. Unicode 는 같은 문자에 대해서 복수의 암호화를 수행할 수 있습니다. 예를 들어, `"é"` 는 하나의 code point 인 `{0u00E9}` 로도 표현될 수 있고, `"e"` (`{0u0065}`) 와 combining accent(문자 e 위에 표시되는 점) 인 (`{0u0301}`) 를 결합해서 두개의 연속된 code point 들로 표현될 수도 있습니다. 이 두 문자열은 보기에는 서로 같은 것으로 보이지만, Verse 에서는 서로 동등하지 않습니다.
 
-Checking whether a player has selected the correct item:
+플레이어가 올바른 아이템을 선택했는지 확인하기 :
 
 <!--versetest-->
 <!-- 37 -->
@@ -668,40 +661,40 @@ else:
     false
 ```
 
-Padding a timer with leading zeros:
+타이머 값 앞에 0 을 추가하기:
 
 <!--versetest-->
 <!-- 38 -->
 ```verse
 SecondsLeft :int = 30
-SecondsString :string = ToString(SecondsLeft)    # convert int to string
+SecondsString :string = ToString(SecondsLeft)    # int 를 string 으로 변환
 
 var Combined :string = "Time Remaining: "
 if (SecondsString.Length > 2):
-    set Combined += "99"               # clamp to maximum
+    set Combined += "99"               # 최대값으로 고정
 else if (SecondsString.Length < 2):
-    set Combined += "0{SecondsString}" # pad with zero
+    set Combined += "0{SecondsString}" # 앞자리에 0 을 추가하기
 else:
     set Combined += SecondsString
 ```
 
-String interpolation supports complex expressions, not just simple variables:
+단순한 변수들 뿐 아니라, 복잡한 표현식들도 문자열 보간에 쓸 수 있습니다 :
 
 <!--versetest
 Format(D:float, ?Decimals:int):string=""
 -->
 <!-- 39 -->
 ```verse
-# Expression interpolation
+# 표현식 보간
 Age := 30
 Message := "Next year: {Age + 1}"
 
-# Function calls with named arguments
+# Named arguments(명명된 인수)를 사용한 함수 호출
 Distance := 5.5
 Formatted := "Distance: {Format(Distance, ?Decimals:=2)}"
 ```
 
-Strings can span multiple lines using interpolation braces for continuation:
+문자열은 중괄호를 써서 여러 줄에 걸쳐 이어 쓸 수 있습니다
 
 <!--versetest-->
 <!-- 40 -->
@@ -710,31 +703,30 @@ LongMessage := "This is a multi-line {
 }string that continues across {
 }multiple lines."
 
-# Attention to whitespace:
+# 공백에 주의하세요 :
 AnotherMessage := "This is another {
 }  multi-line message with     {
-    # This comment is ignored
+    # 이 주석은 무시됩니다
 }    many spaces."
 ```
 
-Empty interpolants `{}` are ignored, which is useful for line
-continuation without adding content.
+비어있는 보간기호 `{}` 은 무시되므로, 내용 추가 없이 줄을 이어 쓰기에 좋습니다.
 
-Since `string` is `[]char`, strings and character arrays can be compared:
+`string` 이 `[]char` 와 동일하기 때문에, string 자료형과 문자로 채워진 array 자료형은 서로 비교할 수 있습니다 : 
 
 <!--versetest-->
 <!-- 41 -->
 ```verse
-"abc" = array{'a', 'b', 'c'}    # Succeeds
-"" = array{}                     # Succeeds - empty string equals empty array
+"abc" = array{'a', 'b', 'c'}    # 성공
+"" = array{}                     # 성공 - 비어있는 string 은 비어있는 array 와 동등합니다
 ```
 
-Block comments within strings are removed during parsing:
+문자열 사이에 배치된 블록형 주석은 parsing[^Parsing] 중에 제거됩니다 :
 
 <!--versetest-->
 <!-- 42 -->
 ```verse
-Text := "abc<#this comment is removed#>def"    # Same as "abcdef"
+Text := "abc<#this comment is removed#>def"    # "abcdef" 와 같습니다
 ```
 
 ### ToString()
@@ -1330,3 +1322,4 @@ box(t:type) := class:
 [^CodePoint]: Unicode 에서, 각각의 문자에 부여한 고유한 숫자 값을 말합니다. 예를 들어, 글자 'A' 의 code point 는 U+0041 이고, '가' 의 code point 는 U+AC00 입니다. 이러한 code point 를 실제 메모리에 저장하려면 바이트(Byte) 단위로 인코딩해야 하는데, UTF-8 이 이를 위한 대표적인 인코딩 방식입니다. UTF-8 은 Code Point의 크기에 따라 1~4바이트를 사용해서 저장합니다. 예를 들어, U+0041 를 저장하려면 1 바이트가 필요하고, U+AC00 을 저장하려면 3 바이트가 필요합니다. 그리고 이때 UTF-8 이 저장을 위해 사용하는 기본 단위인 '1 바이트' 가 곧 UTF-8 의 Code Unit 입니다. (참고로, 모든 인코딩 방식에서의 Code Unit 이 1 바이트인 것은 아닙니다. 예를 들어, UTF-16 인코딩 방식에서의 Code Unit 은 2 바이트 입니다.)
 [^StringInterpolation]: 문자열 보간. 문자열 안에 변수나 표현식의 값을 삽입하여 문자열을 완성하는 것을 말합니다.
 [^EscapeSequences]: 이스케이프 시퀀스. 문자열이나 문자 리터럴 안에서 일반적인 문자 입력 방식으로 표현하기 어려운 문자를 특별한 기호 조합으로 나타내는 표기법을 말합니다. 예를 들어, \n 은 줄바꿈을, \t 는 탭 입력을 의미합니다. 다른 언어에서는 보통 역슬래시(\) 를 접두사로 사용해 표현하지만, Verse 의 숫자 escape sequences 의 경우 아래의 예와 같이 '0o' (8진수 숫자 접두사) 또는 '0u' (유니코드 code point 접두사) 를 쓰고 있습니다.
+[^Parsing]: 구문 분석. 프로그래밍 언어의 소스 코드를 분석하여 문법적 구조를 파악하는 과정을 말합니다. 컴파일(소스 코드를 다른 형태의 코드나 실행 가능한 형태로 변환하는 과정)을 구성하는 내부의 여러 단계들 중 하나입니다. 일반적인 컴파일 과정에서, 소스 코드는 (1) 어휘 분석(Lexical Analysis) (2) 구문 분석 (Parsing) (3) 의미 분석 (Semantic Analysis) 절차를 거쳐 기계어(또는 바이트코드)로 변환됩니다.
