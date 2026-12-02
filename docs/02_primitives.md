@@ -731,12 +731,9 @@ Text := "abc<#this comment is removed#>def"    # "abcdef" 와 같습니다
 
 ### ToString()
 
-The `ToString()` function converts values to their string
-representations. It is overloaded, with a version for `int`, for
-`float`, for `char`, and one for `string` that hands back what it was
-given.
+`ToString()` 함수는 값을 그 값의 문자열 표현으로 변형합니다. 값이 `int`, `float`, `char` 인 경우를 위해 각각의 버전으로 overload 되어 있고, 입력된 값을 그대로 반환하는 `string` 버전도 있습니다.
 
-String interpolation implicitly calls `ToString()` on embedded values:
+문자열 보간은 그 내부에 포함된 값에 대해서 암묵적으로 `ToString()` 을 call 합니다.
 
 <!--versetest-->
 <!-- 43 -->
@@ -744,17 +741,16 @@ String interpolation implicitly calls `ToString()` on embedded values:
 Age := 25
 Score := 98.5
 
-# These are equivalent:
+# 아래의 내용은 서로 동등합니다 :
 Message1 := "Age: " + ToString(Age) + ", Score: " + ToString(Score)
 Message2 := "Age: {Age}, Score: {Score}"
-# Both produce: "Age: 25, Score: 98.5"
+# 둘 다 다음과 같이 출력됩니다 : "Age: 25, Score: 98.5"
 ```
 
-This makes `ToString()` essential for formatting output, even when you
-do not call it directly.
+이 특징 때문에, `ToString()` 은 사용자가 이를 직접 call 하지 않는 경우에도 출력에 필수적입니다.
 
-`ToString()` only works on primitive types. User-defined classes and
-structs do not have automatic string conversion.
+`ToString()` 은 primitive 자료형들에 대해서만 작동합니다. 사용자 정의 class 들과 struct[^Struct] 들은 자동 문자열 변환 기능이 없습니다.
+
 
 ### ToDiagnostic()
 
@@ -1323,3 +1319,4 @@ box(t:type) := class:
 [^StringInterpolation]: 문자열 보간. 문자열 안에 변수나 표현식의 값을 삽입하여 문자열을 완성하는 것을 말합니다.
 [^EscapeSequences]: 이스케이프 시퀀스. 문자열이나 문자 리터럴 안에서 일반적인 문자 입력 방식으로 표현하기 어려운 문자를 특별한 기호 조합으로 나타내는 표기법을 말합니다. 예를 들어, \n 은 줄바꿈을, \t 는 탭 입력을 의미합니다. 다른 언어에서는 보통 역슬래시(\) 를 접두사로 사용해 표현하지만, Verse 의 숫자 escape sequences 의 경우 아래의 예와 같이 '0o' (8진수 숫자 접두사) 또는 '0u' (유니코드 code point 접두사) 를 쓰고 있습니다.
 [^Parsing]: 구문 분석. 프로그래밍 언어의 소스 코드를 분석하여 문법적 구조를 파악하는 과정을 말합니다. 컴파일(소스 코드를 다른 형태의 코드나 실행 가능한 형태로 변환하는 과정)을 구성하는 내부의 여러 단계들 중 하나입니다. 일반적인 컴파일 과정에서, 소스 코드는 (1) 어휘 분석(Lexical Analysis) (2) 구문 분석 (Parsing) (3) 의미 분석 (Semantic Analysis) 절차를 거쳐 기계어(또는 바이트코드)로 변환됩니다.
+[^Struct]: 구조체. 서로 다른 여러 자료형의 데이터를 하나로 묶은 사용자 지정 자료형 입니다. 한 대상과 관련된 여러 특성을 한번에 관리하기 위해 씁니다. 예를 들어, 자료형이 float 인 AmountOfDamage, 자료형이 Emumeration 인 DamageType, 자료형이 Boolean 인 CanBeBlocked 라는 구성 요소들을 모아 '피해'와 관련된 여러 특성을 관리하는 DamageInfo 라는 이름의 struct 로 만들 수 있습니다.
