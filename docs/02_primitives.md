@@ -754,10 +754,7 @@ Message2 := "Age: {Age}, Score: {Score}"
 
 ### ToDiagnostic()
 
-The `ToDiagnostic()` function takes a value of any type and produces a
-`diagnostic`, useful for debugging and logging. Where `ToString()` is
-overloaded per type and refuses anything it has no overload for,
-`ToDiagnostic()` accepts everything and may report more detail:
+`ToDiagnostic()` 함수는 모든 자료형의 값을 받고, 디버깅과 로깅에 유용한 `diagnostic` 을 반환합니다. `ToString()` 이 자료형별로 overload 되어 있고, overload 되지 않은 값에 대해서는 연산하지 않는 반면, `ToDiagnostic()` 은 모든 값을 읽고, 더 상세한 정보를 반환할 수 있습니다 :
 
 <!--versetest
 SomeValue:int=1
@@ -767,9 +764,7 @@ SomeValue:int=1
 Diagnosis := ToDiagnostic(SomeValue)
 ```
 
-`ToDiagnostic()` is primarily used for debugging output rather than
-user-facing strings. The exact format it produces may vary between VM
-implementations and is not guaranteed to be stable across versions.
+`ToDiagnostic()` 은 사용자가 볼 수 있는 문자열을 만드는데 쓰인다기보다, 주로 디버깅을 출력하기 위해 쓰입니다. 이것이 반환하는 정확한 양식은 VM[^VM] 이 구현된 방식에 따라 다를 수 있으며, 버전이 달라질 때 안정성을 보장하지 않습니다.
 
 ## Type type
 
@@ -1320,3 +1315,4 @@ box(t:type) := class:
 [^EscapeSequences]: 이스케이프 시퀀스. 문자열이나 문자 리터럴 안에서 일반적인 문자 입력 방식으로 표현하기 어려운 문자를 특별한 기호 조합으로 나타내는 표기법을 말합니다. 예를 들어, \n 은 줄바꿈을, \t 는 탭 입력을 의미합니다. 다른 언어에서는 보통 역슬래시(\) 를 접두사로 사용해 표현하지만, Verse 의 숫자 escape sequences 의 경우 아래의 예와 같이 '0o' (8진수 숫자 접두사) 또는 '0u' (유니코드 code point 접두사) 를 쓰고 있습니다.
 [^Parsing]: 구문 분석. 프로그래밍 언어의 소스 코드를 분석하여 문법적 구조를 파악하는 과정을 말합니다. 컴파일(소스 코드를 다른 형태의 코드나 실행 가능한 형태로 변환하는 과정)을 구성하는 내부의 여러 단계들 중 하나입니다. 일반적인 컴파일 과정에서, 소스 코드는 (1) 어휘 분석(Lexical Analysis) (2) 구문 분석 (Parsing) (3) 의미 분석 (Semantic Analysis) 절차를 거쳐 기계어(또는 바이트코드)로 변환됩니다.
 [^Struct]: 구조체. 서로 다른 여러 자료형의 데이터를 하나로 묶은 사용자 지정 자료형 입니다. 한 대상과 관련된 여러 특성을 한번에 관리하기 위해 씁니다. 예를 들어, 자료형이 float 인 AmountOfDamage, 자료형이 Emumeration 인 DamageType, 자료형이 Boolean 인 CanBeBlocked 라는 구성 요소들을 모아 '피해'와 관련된 여러 특성을 관리하는 DamageInfo 라는 이름의 struct 로 만들 수 있습니다.
+[^VM]: 가상 머신(Virtual Machine). 프로그램의 코드를 실행하는 가상의 실행 환경을 말합니다.
