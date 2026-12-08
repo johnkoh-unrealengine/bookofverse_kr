@@ -766,22 +766,19 @@ Diagnosis := ToDiagnostic(SomeValue)
 
 `ToDiagnostic()` 은 사용자가 볼 수 있는 문자열을 만드는데 쓰인다기보다, 주로 디버깅을 출력하기 위해 쓰입니다. 이것이 반환하는 정확한 양식은 VM[^VM] 이 구현된 방식에 따라 다를 수 있으며, 버전이 달라질 때 안정성을 보장하지 않습니다.
 
-## Type type
+## Type 이라는 자료형
 
-The `type` type is a *metatype* - a type whose values are themselves
-types. Every Verse type can be used as a value of type `type`. This
-enables powerful generic programming through parametric functions,
-where types are parameters that can be passed around and constrained.
+`type` 이라는 이름의 자료형은 *메타 자료형*(값이 그들 자신인 자료형) 입니다. 모든 Verse 자료형은 `type` 자료형으로 쓸 수 있습니다. 이는 자료형 자체가 전달될 수 있고 제한될 수 있는 파라미터로 쓰이는 parametric functions[^ParametricFunctions] 전반에 걸쳐서 고도로 일반화된 프로그래밍을 가능하게 합니다.
 
-You can create variables and parameters that hold type values:
+type 을 값으로 가지고 있는 변수나 파라미터를 만들 수 있습니다 : 
 
 <!--versetest-->
 <!-- 45 -->
 ```verse
-# A name can hold a type value
+# type 값을 가질 수 있는 이름
 IntType:type = int
 
-# A function can take one as a parameter and use it in its own signature
+# 함수는 type 을 parameter 로 전달 받고, 그것을 자신의 signature 안에서 쓸 수 있습니다
 CreateDefault(t:type):?t = false
 
 X:?int = CreateDefault(int)
@@ -789,13 +786,12 @@ Y:?string = CreateDefault(string)
 not X? and not Y?
 ```
 
-Any type at all can be named this way, using `:=` rather than `:type =`
-so that the name becomes usable in the positions where a type is expected:
+`:type =` 대신 `:=` 을 쓰면, 어떤 자료형도 이와 같은 방식으로 이름을 지정할  수 있습니다. 이렇게 하면 자료형이 필요한 위치에서 이 이름을 쓸 수 있게 됩니다 :
 
 <!--versetest-->
 <!-- 46 -->
 ```verse
-# User-defined types
+# 사용자가 정의한 자료형들
 my_class := class {}
 my_struct := struct {Value:int}
 
@@ -812,14 +808,14 @@ FuncType := int->string
 SubtypeValue := subtype(my_class)
 TypeLiteralValue := type{_(:int):string}
 
-# The names then stand in for the types they were given
+# 위와 같이 지정하고 나면, 각각의 이름들은 부여받은 자료형으로 쓰이게 됩니다
 Pair:TupleType = (7, "seven")
 Pair(0) = 7
 Which:SubtypeValue = my_class
 ```
 
-This universality makes `type` the foundation for Verse's generic
-programming - any type can be abstracted over.
+이러한 보편성에 의해, `type` 자료형은 Verse 가 갖는 특징인 '일반화된 프로그래밍(모든 자료형이 추상화 될 수 있는 프로그래밍 방식)'의 근간이 됩니다.
+
 
 ### Type Parameters
 
@@ -1316,3 +1312,4 @@ box(t:type) := class:
 [^Parsing]: 구문 분석. 프로그래밍 언어의 소스 코드를 분석하여 문법적 구조를 파악하는 과정을 말합니다. 컴파일(소스 코드를 다른 형태의 코드나 실행 가능한 형태로 변환하는 과정)을 구성하는 내부의 여러 단계들 중 하나입니다. 일반적인 컴파일 과정에서, 소스 코드는 (1) 어휘 분석(Lexical Analysis) (2) 구문 분석 (Parsing) (3) 의미 분석 (Semantic Analysis) 절차를 거쳐 기계어(또는 바이트코드)로 변환됩니다.
 [^Struct]: 구조체. 서로 다른 여러 자료형의 데이터를 하나로 묶은 사용자 지정 자료형 입니다. 한 대상과 관련된 여러 특성을 한번에 관리하기 위해 씁니다. 예를 들어, 자료형이 float 인 AmountOfDamage, 자료형이 Emumeration 인 DamageType, 자료형이 Boolean 인 CanBeBlocked 라는 구성 요소들을 모아 '피해'와 관련된 여러 특성을 관리하는 DamageInfo 라는 이름의 struct 로 만들 수 있습니다.
 [^VM]: 가상 머신(Virtual Machine). 프로그램의 코드를 실행하는 가상의 실행 환경을 말합니다.
+[^ParametricFunctions]: 매개변수형 함수. Generic Functions(일반 함수)와 대비되는 개념입니다. Generic Functions 는 매개변수의 자료형이 미리 정해져 있는데 반해, Parametric Functions 는 자료형 자체를 매개변수로 취급할 수 있습니다.
