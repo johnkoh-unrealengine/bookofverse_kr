@@ -817,39 +817,41 @@ Which:SubtypeValue = my_class
 이러한 보편성에 의해, `type` 자료형은 Verse 가 갖는 특징인 '일반화된 프로그래밍(모든 자료형이 추상화 될 수 있는 프로그래밍 방식)'의 근간이 됩니다.
 
 
-### Type Parameters
+### Type 파라미터
 
-The most common use of `type` is in **where clauses** to create
-parametric (generic) functions:
+`type` 이라는 자료형의 가장 일반적인 용도는 **where clauses** 에서 매개변수화 된 (일반)함수를 생성하는 것 입니다.
 
 <!--versetest-->
 <!-- 47 -->
 ```verse
-# Identity function - works with any type
+# Identity function (항등 함수. 입력받은 값을 그대로 반환하는 함수를 말합니다.) - 어떤 자료형과도 잘 작동합니다
 Identity(X:t where t:type):t = X
 
-# Usage - type parameter inferred
+# *아래는 위 코드 구조를 이해하기 위한 역자 주 입니다
+# Identity 라는 이름의 함수는 (X 를 입력 받게 한다 : 그 받을 X 의 자료형은 t 로 지정하는데, 그 t 는 type 이라는 자료형으로 한다):함수의 연산결과 반환받을 값의 자료형은 t 로 한다 = 반환 값 X
+
+# 사용법 예시 - 아래처럼 type 파라미터를 추론할 수 있습니다
 Identity(42)        # t = int
 Identity("hello")   # t = string
 Identity(true)      # t = logic
 ```
 
-The `where t:type` constraint means "`t` can be any Verse type." The
-type system infers `t` from the argument and ensures type safety
-throughout the function.
+`where t:tpye` 제한은 "`t` 가 어떤 Verse 자료형이든 될 수 있다." 는 것을 의미합니다. 자료형 시스템은 argument(인자) 로부터 `t` 를 추론하고, 함수 전체에 걸쳐서 자료형의 안전성을 보장합니다.
 
-While `where t:type` accepts any type, you can use more specific
-constraints like `subtype` to limit which types are valid:
+어떤 자료형이든 수용할 수 있는 `where t:tpye` 제한과 별개로, 유효한 자료형을 한정 짓고 싶은 상황이라면 `subtype` 라는 더 구체적인 제한을 쓸 수도 있습니다.
 
 <!-- 48 -->
 ```verse
-# Only accepts types that are subtypes of comparable
+# comparable 자료형의 subtype 만 받아들입니다
 Sort(Items:[]t where t:subtype(comparable)):[]t =
-    Items  # A real implementation can compare elements, because t is comparable
+    Items  # t 가 comparable 자료형이기 때문에, 실제 실행에서는 배열의 element 들을 서로 비교할 수 있습니다 (그럼으로써 Sort 기능이 작동합니다)
+
+# *아래는 위 코드 구조를 이해하기 위한 역자 주 입니다
+# Sort 라는 이름의 함수는 (Items 를 입력 받게 한다 : 그 받을 Items 의 자료형은 배열 t 로 지정하는데, 그 배열을 구성하는 하나의 t 는 comparable 자료형의 subtype 으로 한다):함수의 연산결과 반환받을 값의 자료형은 배열 t 로 한다 = 반환 값 Items
 ```
 
-For comprehensive documentation on parametric functions, see the
-Functions chapter.
+매개변수형 함수에 대한 보다 포괄적인 문서를 보시려면 Functions 챕터를 확인하세요.
+
 
 ### Type as First-Class Values
 
