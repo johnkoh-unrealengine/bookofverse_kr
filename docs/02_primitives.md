@@ -853,41 +853,47 @@ Sort(Items:[]t where t:subtype(comparable)):[]t =
 매개변수형 함수에 대한 보다 포괄적인 문서를 보시려면 Functions 챕터를 확인하세요.
 
 
-### Type as First-Class Values
+### First-Class 값으로서의 자료형
 
-Unlike many languages where types only exist at compile time, Verse
-treats types as *first-class values* that can be computed, stored, and
-manipulated:
+자료형이 컴파일 시에만 존재하는 다른 많은 언어들과 달리, Verse 는 자료형을 계산되고, 저장되고, 변경될 수 있는 *first-class values*[^FirstClassValues] 으로 취급합니다.
 
 <!--versetest-->
 <!-- 49 -->
 ```verse
-# Function that returns a type value
+# 자료형 값을 반환하는 함수
 GetTypeForSize(Size:int):type =
     if (Size <= 8):
         int
     else:
         string
 
-# Store type in data structure
+# Data structure 안에 자료형을 저장
 TypeRegistry:[string]type = map{
     "Integer" => int,
     "Text" => string,
     "Flag" => logic
 }
+
+# *역자 주*
+# Data Structure : 자료 구조. 데이터를 특정한 방식으로 조직하고 저장하는 구조를 말합니다. 위의 예에서는 map{...} 을 이용하고 있습니다.
+# Data Structure 의 유형에는 Map 이외에도 Array, Set, Stack, Que, Linked List, Tree, Graph 등이 있습니다. 각각 자료를 저장하는 방식이 다릅니다.
 ```
 
-Types can be passed between functions:
+자료형은 서로 다른 함수 사이에서 전달될 수 있습니다 :
 
 <!-- 50 -->
 ```verse
-# Helper function that takes a type parameter
+# 자료형 파라미터를 받는 Helper function
 CreateArray(ElementType:type, Size:int):[]ElementType =
     array{}
 
-# Function that uses the helper
+# Helper function 의 계산 값을 사용하는 function
 MakeIntArray():[]int =
     CreateArray(int, 10)
+
+# *역자 주*
+# Helper function : 보조 함수. 다른 코드가 특정 작업을 수행하는 데 도움을 주도록 별도로 만들어 둔 함수를 말합니다.
+# 위 예시에서는, Helper Function 인 CreateArray 함수의 계산 값을 MakeIntArray 함수가 쓰고 있습니다.
 ```
 
 ### Returning Options of Type Parameters
@@ -1315,3 +1321,4 @@ box(t:type) := class:
 [^Struct]: 구조체. 서로 다른 여러 자료형의 데이터를 하나로 묶은 사용자 지정 자료형 입니다. 한 대상과 관련된 여러 특성을 한번에 관리하기 위해 씁니다. 예를 들어, 자료형이 float 인 AmountOfDamage, 자료형이 Emumeration 인 DamageType, 자료형이 Boolean 인 CanBeBlocked 라는 구성 요소들을 모아 '피해'와 관련된 여러 특성을 관리하는 DamageInfo 라는 이름의 struct 로 만들 수 있습니다.
 [^VM]: 가상 머신(Virtual Machine). 프로그램의 코드를 실행하는 가상의 실행 환경을 말합니다.
 [^ParametricFunctions]: 매개변수형 함수. Generic Functions(일반 함수)와 대비되는 개념입니다. Generic Functions 는 매개변수의 자료형이 미리 정해져 있는데 반해, Parametric Functions 는 자료형 자체를 매개변수로 취급할 수 있습니다.
+[^FirstClassValues]: 일급 객체 값. (1) 함수의 실질적인 매개변수가 될 수 있고 (2) 함수의 반환 값이 될 수 있고 (3) 할당의 대상이 될 수 있고 (4) 비교연산을 적용할 수 있는 객체를 일급 객체라고 합니다.
