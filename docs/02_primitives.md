@@ -827,8 +827,12 @@ Which:SubtypeValue = my_class
 # Identity function (항등 함수. 입력받은 값을 그대로 반환하는 함수를 말합니다.) - 어떤 자료형과도 잘 작동합니다
 Identity(X:t where t:type):t = X
 
-# *아래는 위 코드 구조를 이해하기 위한 역자 주 입니다
-# Identity 라는 이름의 함수는 (X 를 입력 받게 한다 : 그 받을 X 의 자료형은 t 로 지정하는데, 그 t 는 type 이라는 자료형으로 한다):함수의 연산결과 반환받을 값의 자료형은 t 로 한다 = 반환 값 X
+# *역자 주*
+# Identity(        | Identity 라는 이름의 함수는
+# X:t              | 자료형이 t 인 파라미터 1(X) 을 입력 받는다
+# where t:type)    | 그 자료형 t 는 type 이라는 자료형으로 한다
+# :t               | 반환 값의 자료형은 t 로 한다
+# = X              | 반환 값 X
 
 # 사용법 예시 - 아래처럼 type 파라미터를 추론할 수 있습니다
 Identity(42)        # t = int
@@ -846,8 +850,12 @@ Identity(true)      # t = logic
 Sort(Items:[]t where t:subtype(comparable)):[]t =
     Items  # t 가 comparable 자료형이기 때문에, 실제 실행에서는 배열의 element 들을 서로 비교할 수 있습니다 (그럼으로써 Sort 기능이 작동합니다)
 
-# *아래는 위 코드 구조를 이해하기 위한 역자 주 입니다
-# Sort 라는 이름의 함수는 (Items 를 입력 받게 한다 : 그 받을 Items 의 자료형은 배열 t 로 지정하는데, 그 배열을 구성하는 하나의 t 는 comparable 자료형의 subtype 으로 한다):함수의 연산결과 반환받을 값의 자료형은 배열 t 로 한다 = 반환 값 Items
+# *역자 주*
+# Sort(                        | Sort 라는 이름의 함수는
+# Items:[]t                    | 자료형이 t 인 데이터의 배열인 파라미터 1(Items) 을 입력 받는다
+# where t:subtype(comparable)) | 그 자료형 t 는 comparable 자료형의 subtype 으로 한다
+# :[]t                         | 반환 값의 자료형은 자료형이 t 인 데이터의 배열로 한다
+# = Items                      | 반환 값 Items
 ```
 
 매개변수형 함수에 대한 보다 포괄적인 문서를 보시려면 Functions 챕터를 확인하세요.
@@ -892,15 +900,13 @@ MakeIntArray():[]int =
     CreateArray(int, 10)
 
 # *역자 주*
-# Helper function : 보조 함수. 다른 코드가 특정 작업을 수행하는 데 도움을 주도록 별도로 만들어 둔 함수를 말합니다.
+# Helper functions : 보조 함수. 유효성 확인을 위한 IsValidName 함수 등, 다른 코드가 특정 작업을 수행하는 데 도움을 주도록 별도로 만들어 둔 함수를 말합니다.
 # 위 예시에서는, Helper Function 인 CreateArray 함수의 계산 값을 MakeIntArray 함수가 쓰고 있습니다.
 ```
 
-### Returning Options of Type Parameters
+### Type 파라미터의 Options 자료형으로의 반환
 
-A common pattern is to have functions return `?t` where `t` is a type
-parameter, allowing the function to work with any type while
-potentially failing:
+`t` 가 자료형 파라미터인 함수에서 `?t` 로 반환하게 함으로써, 그 함수가 어떤 자료형과도 잘 작동하도록 하는게 일반적인 패턴입니다. 하지만 이는 실패할 가능성이 있습니다 :
 
 <!--versetest
 MaybeValue(Value:t, Condition:logic where t:type):?t =
@@ -913,13 +919,24 @@ assert:
 -->
 <!-- 51 -->
 ```verse
-# return type `t` must be the same type as the `Value` param type
+# 반환 자료형 `t` 는 `Value` 파라미터의 자료형과 반드시 같은 자료형이어야 합니다
 MaybeValue(Value:t, Condition:logic where t:type):?t =
     if (Condition?) then option{Value} else false
 
-# Usage
-X:?int = MaybeValue(5, false)  # Returns false as ?int
-Y:?float = MaybeValue(3.14, true)  # Returns option{3.14} as ?float
+# *역자 주*
+# MaybeValue(        | MaybeValue 라는 이름의 함수는
+# Value:t,           | 자료형이 t 인 파라미터 1(Value) 을 입력 받고,
+# Condition:logic    | 자료형이 logic 인 파라미터 2(Condition) 도 입력 받는다
+# where t:type)      | 그 자료형 t 는 type 이라는 자료형으로 한다 - 시각적으로 파라미터 2 를 수식하는 것으로 보이지만, where 절 특성상 위치가 여기일 뿐, 파라미터 1 의 자료형 t 를 수식합니다.
+# :?t                | 반환 값의 자료형은 자료형이 t 인 값이 있으면 그것을 담은 option 자료형으로 하고, 그 값이 없으면 비어있는 option 자료형으로 한다
+# =                  | 입력된 파라미터 값으로 다음의 연산을 한다
+# if (Condition?)    | 파라미터 2(Condition) 값이 참이면
+# then option{Value} | 파라미터 1(Value) 값을 option 자료형으로 반환하고
+# else false         | 그렇지 않으면 false 를 반환한다            
+
+# 사용법
+X:?int = MaybeValue(5, false)  # option 자료형인 ?int 로 false 를 반환합니다
+Y:?float = MaybeValue(3.14, true)  # option 자료형인 ?float 로 option(3.14) 를 반환합니다
 ```
 <!-- #> -->
 
@@ -943,22 +960,22 @@ assert_semantic_error(3509):
 -->
 <!-- 52 -->
 ```verse
-# Alternative: explicitly pass the type parameter
+# 대안 : 명시적으로 자료형 파라미터를 전달합니다
 MaybeValueExplicit(T:type, Value:t, Condition:logic where t:subtype(T)):?T =
     if (Condition?):
         option{Value}
     else:
         false
 
-# Usage
-X:?int = MaybeValueExplicit(int, 5, false)  # Returns false as ?int
-Y:?float = MaybeValueExplicit(float, 3.14, true)  # Returns option{3.14} as ?float
-# Z:?int = MaybeValueExplicit(int, 3.14, true) # ERROR: float not subtype of int
+# 사용법
+X:?int = MaybeValueExplicit(int, 5, false)  # option 자료형인 ?int 로 false 를 반환합니다
+Y:?float = MaybeValueExplicit(float, 3.14, true)  # option 자료형인 ?float 로 option{3.14} 를 반환합니다
+# Z:?int = MaybeValueExplicit(int, 3.14, true) # 에러 : float 는 int 의 subtype 이 아닙니다
 ```
 <!-- #> -->
 
-This pattern is particularly useful for generic containers and factory
-functions that may or may not be able to produce a value.
+이 패턴은 값을 생성할 수도 있고, 생성하지 못할 수도 있는 generic contatiners[^GenericContainers] 와 factory functions[^FactoryFunctions] 에서 특히 유용합니다.
+
 
 ### Type Constraints
 
@@ -1322,3 +1339,5 @@ box(t:type) := class:
 [^VM]: 가상 머신(Virtual Machine). 프로그램의 코드를 실행하는 가상의 실행 환경을 말합니다.
 [^ParametricFunctions]: 매개변수형 함수. Generic Functions(일반 함수)와 대비되는 개념입니다. Generic Functions 는 매개변수의 자료형이 미리 정해져 있는데 반해, Parametric Functions 는 자료형 자체를 매개변수로 취급할 수 있습니다.
 [^FirstClassValues]: 일급 객체 값. (1) 함수의 실질적인 매개변수가 될 수 있고 (2) 함수의 반환 값이 될 수 있고 (3) 할당의 대상이 될 수 있고 (4) 비교연산을 적용할 수 있는 객체를 일급 객체라고 합니다.
+[^GenericContainers]: 제네릭 컨테이너. 특정 자료형에 한정되지 않고 다양한 자료형의 데이터를 담을 수 있는 컨테이너를 말합니다.
+[^FactoryFunctions]: 팩토리 함수. 객체나 데이터 등의 생성을 담당하는 함수를 말합니다. 요청한 조건에 따라 생성에 성공하거나 실패할 수 있습니다. 어떤 함수가 다른 함수에 쓸 배열을 생성한다면, 그 함수는 Factory function이면서 동시에 Helper function일 수 있습니다.
