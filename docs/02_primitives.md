@@ -977,29 +977,27 @@ Y:?float = MaybeValueExplicit(float, 3.14, true)  # option 자료형인 ?float �
 이 패턴은 값을 생성할 수도 있고, 생성하지 못할 수도 있는 generic contatiners[^GenericContainers] 와 factory functions[^FactoryFunctions] 에서 특히 유용합니다.
 
 
-### Type Constraints
+### 자료형 제한
 
-The `type` constraint in where clauses is the most permissive - it
-accepts any Verse type. For more specific requirements, Verse provides
-additional constraints:
+where 절에서의 `type` 제약 규칙은 가장 허용 범위가 넓어서, 모든 Verse 자료형을 수용합니다. 보다 더 구체적일 필요가 있는 경우, Verse 는 추가적인 제약 규칙을 제공합니다 :
 
 <!--versetest-->
 <!-- 53 -->
 ```verse
-# Most permissive: any type
+# 가장 허용 범위가 넓은 경우 : 어떤 자료형이든 사용 가능
 Generic(X:t where t:type):t = X
 
-# More specific: must be subtype of comparable
+# 더 구체적인 요구 사항이 있는 경우 : comparable 자료형의 subtype 이어야 함
 RequiresComparison(X:t where t:subtype(comparable))<decides>:void =
-    X = X  # Can use = because t is comparable
+    X = X  # t 가 comparable 자료형이기 때문에 = 를 쓸 수 있습니다
 
-# Even more specific: must be exact subtype
+# 그보다 더 구체적인 요구 사항이 있는 경우 : 정확한 subtype 이어야 함
 RequiresExactType(X:t, Y:u where t:type, u:subtype(t)):t =
-    X  # Y is guaranteed to be compatible with t
+    X  # Y 의 't 와의 호환성'이 보장됩니다
 ```
 
-The type system enforces these constraints at compile time, preventing
-invalid type usage.
+자료형 시스템은 컴파일 타임에서 이와 같은 제한을 강제함으로써 유효하지 않은 자료형 사용을 막습니다.
+
 
 ### Limitations
 
