@@ -999,30 +999,29 @@ RequiresExactType(X:t, Y:u where t:type, u:subtype(t)):t =
 자료형 시스템은 컴파일 타임에서 이와 같은 제한을 강제함으로써 유효하지 않은 자료형 사용을 막습니다.
 
 
-### Limitations
+### 한계
 
-While `type` enables powerful abstractions, there are some limitations.
+`type` 이 강력한 추상화를 가능하게 하지만, 몇 가지 한계도 있습니다.
 
-There is no way to construct a value of an arbitrary type:
+임의의 자료형에 대한 값을 생성할 방법이 없습니다 :
 
 <!--NoCompile-->
 <!-- 54 -->
 ```verse
-# Cannot do this - no way to construct a value of arbitrary type t
-MakeValue(T:type):T = ???  # What would this return for T=int? T=string?
+# 아래와 같이 할 수 없습니다 - 임의의 자료형 t 를 생성할 방법이 없음
+MakeValue(T:type):T = ???  # T=int 일까요? 아니면 T=string 일까요? 반환 자료형이 확정되어 있지 않아 값을 생성할 수 없습니다
 ```
 
-There is no runtime type introspection:
+런타임 중에 자료형을 introspection[^Introspection] 하는 기능이 없습니다 :
 
 <!--NoCompile-->
 <!-- 55 -->
 ```verse
-# Cannot do this - no runtime type introspection
+# 아래와 같이 할 수 없습니다 - 런타임 중에 자료형을 introspection 하는 기능이 없습니다.
 GetFieldNames(T:type):string = ???
 ```
 
-A `where` clause cannot open a parameter list, so a type parameter has to
-arrive alongside a parameter that mentions it:
+`where` 절로 파라미터 목록을 시작할 수 없고, type 파라미터는 자신을 언급하는 파라미터와 함께 기재되어야 합니다 :
 
 <!--versetest
 Identity(X:t where t:type):t = X
@@ -1035,13 +1034,13 @@ assert_syntax_error(3100){"MakeDefault85(where t:type):t = false"}
 -->
 <!-- 56 -->
 ```verse
-# Type parameter must be determinable from usage
+# Type 파라미터의 구체적인 자료형은 함수 호출에 제공된 정보로부터 추론될 수 있어야 합니다
 Identity(X:t where t:type):t = X
 
-# OK: t inferred from argument
+# 정상 : t 가 어떤 자료형인지 argument 로부터 추론됩니다
 Identity(42)
 
-# ERROR: "Expected expression or ')', got 'where'"
+# 오류 : 표현식 또는 ')'가 와야 하는 위치에 'where'가 있습니다
 # MakeDefault(where t:type):t = false
 ```
 <!-- #> -->
@@ -1338,4 +1337,5 @@ box(t:type) := class:
 [^ParametricFunctions]: 매개변수형 함수. Generic Functions(일반 함수)와 대비되는 개념입니다. Generic Functions 는 매개변수의 자료형이 미리 정해져 있는데 반해, Parametric Functions 는 자료형 자체를 매개변수로 취급할 수 있습니다.
 [^FirstClassValues]: 일급 객체 값. (1) 함수의 실질적인 매개변수가 될 수 있고 (2) 함수의 반환 값이 될 수 있고 (3) 할당의 대상이 될 수 있고 (4) 비교연산을 적용할 수 있는 객체를 일급 객체라고 합니다.
 [^GenericContainers]: 제네릭 컨테이너. 특정 자료형에 한정되지 않고 다양한 자료형의 데이터를 담을 수 있는 컨테이너를 말합니다.
-[^FactoryFunctions]: 팩토리 함수. 객체나 데이터 등의 생성을 담당하는 함수를 말합니다. 요청한 조건에 따라 생성에 성공하거나 실패할 수 있습니다. 어떤 함수가 다른 함수에 쓸 배열을 생성한다면, 그 함수는 Factory function이면서 동시에 Helper function일 수 있습니다.
+[^FactoryFunctions]: 팩토리 함수. 객체나 데이터 등의 생성을 담당하는 함수를 말합니다. 요청한 조건에 따라 생성에 성공하거나 실패할 수 있습니다. 어떤 함수가 다른 함수에 쓸 배열을 생성한다면, 그 함수는 Factory function이면서 동시에 Helper function 일 수 있습니다.
+[^Introspection]:  인트로스펙션. 실행 중인 객체의 클래스나 메서드, 속성 같은 내부 정보를 스스로 조사하는 기능을 말합니다.
