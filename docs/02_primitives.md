@@ -1047,17 +1047,9 @@ Identity(42)
 
 ## Any
 
-The `any` type is the *supertype of all types*. Every type in the
-language is a subtype of `any`. Because of this, `any` itself supports
-very few operations: whatever functionality `any` provides must also
-be implemented by every other type. In practice, there is very little
-you can do directly with values of type `any`. Still, it is important
-to understand the type, because it sometimes arises when working with
-code that mixes different kinds of values, or when the type checker
-has no more precise type to assign.
+`any` 자료형은 *모든 자료형의 상위 자료형* 입니다. Verse 의 모든 자료형은 `any` 자료형의 하위 자료형 입니다. 그래서 `any` 자체는 아주 제한적인 연산만을 지원합니다. 즉, `any` 자료형으로 지원하는 모든 기능은 그게 무엇이든 다른 모든 자료형들에 의해서도 구현되어 있어야 합니다. 실질적으로, `any` 자료형으로 직접 할 수 있는 일들은 거의 없습니다. 그럼에도 불구하고 이 자료형에 대해 이해하는 것은 중요합니다. 서로 다른 종류의 자료형이 섞여있는 코드를 다루는 경우, 자료형 검사기가 더 명확한 자료형을 할당할 수 없는 경우에 이것을 쓸 필요성이 생기기 때문입니다.
 
-One way `any` appears is when combining values that do not share a
-more specific supertype. For example:
+`any` 자료형이 등장하는 경우들 중 하나는, 서로 호환되는 상위 자료형이 없는 여러 값들을 결합해야 하는 경우입니다. 예를 들어 :
 
 <!--versetest
 letters := enum:
@@ -1076,26 +1068,24 @@ Main(Arg : int) : void =
     else:
         letter{Value := 'D'}
 ```
+이 예시에서, 코드는 `X` 에 `letters` 자료형 값 또는 `letter` 자료형 값을 할당합니다. 이 두 자료형은 서로 연관되어 있지 않기 때문에, 컴파일러는 `X` 에 그들 사이의 최하위 공통 자료형인 `any` 자료형을 할당합니다.
 
-In this example, the code assigns `X` either a value of type `letters` or
-of type `letter`. Since these two types are unrelated, the compiler
-assigns `X` the type `any`, which is their lowest common supertype.
-
-A more useful role for `any` is as the type of a parameter that is
-required syntactically but not actually used. This pattern can arise
-when implementing interfaces that require a certain method signature.
+`any` 자료형의 더욱 유용한 용도는 문법적으로는 필요하지만 실제로는 쓰이지 않는 파라미터의 자료형으로 쓰이는 것입니다. 이 패턴은 특정한 method[^Method] 의 signature[^Signature] 를 필요로 하는 interface 를 실행하는 경우에 발생할 수 있습니다.
 
 <!--versetest-->
 <!-- 58 -->
 ```verse
 FirstInt(X:int, :any) : int = X
 ```
+위 예에서, 두번째 파라미터는 무시됩니다. 이는 어떤 자료형도 될 수 있고, 어떤 값도 될 수 있기 때문에, `any` 자료형이 주어집니다.
 
-Here, the second parameter is ignored. Because it can be any value of
-any type, it is given the type `any`.
+```verse
+# *역자 주*
+# 위 코드를 매개변수형 자료형(parametric type) 으로 표현하면 다음과 같습니다. 이렇게 써도 두번째 파라미터는 무시됩니다.
+FirstInt(X:int, Y:t where t:type) : int = X
+```
 
-In more general code, the same idea can be expressed using *parametric
-types*, making the function flexible while still precise:
+더 일반적인 코드에서는, 위와 같이 *매개변수형 자료형(parametric type)* 을 사용하는 형태로도 같은 개념을 표현할 수 있습니다. 이렇게 하면 함수를 유연하면서도 정확하게 유지할 수 있습니다. 
 
 <!--versetest-->
 <!-- 59 -->
@@ -1103,8 +1093,8 @@ types*, making the function flexible while still precise:
 First(X:t, :any where t:type) : t = X
 ```
 
-This version works for any type `t`, returning a value of type `t`
-while discarding the unused argument of type `any`.
+위 버전은 자료형이 `t` 인 값을 받아 작동하고, 자료형이 `t` 인 값을 반환합니다. 자료형이 `any` 인 사용되지 않은 argument 는 무시됩니다. 
+
 
 ## Void
 
@@ -1339,3 +1329,4 @@ box(t:type) := class:
 [^GenericContainers]: 제네릭 컨테이너. 특정 자료형에 한정되지 않고 다양한 자료형의 데이터를 담을 수 있는 컨테이너를 말합니다.
 [^FactoryFunctions]: 팩토리 함수. 객체나 데이터 등의 생성을 담당하는 함수를 말합니다. 요청한 조건에 따라 생성에 성공하거나 실패할 수 있습니다. 어떤 함수가 다른 함수에 쓸 배열을 생성한다면, 그 함수는 Factory function이면서 동시에 Helper function 일 수 있습니다.
 [^Introspection]:  인트로스펙션. 실행 중인 객체의 클래스나 메서드, 속성 같은 내부 정보를 스스로 조사하는 기능을 말합니다.
+[^Method]: 멤버 함수. 다른 객체나 클래스에 소속된 함수를 의미합니다. 이와 대조적으로, 독립적으로 존재하는 함수는 Function 이라고 부르며 구분합니다.
