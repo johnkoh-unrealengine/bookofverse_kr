@@ -1098,17 +1098,11 @@ First(X:t, :any where t:type) : t = X
 
 ## Void
 
-The `void` type represents the absence of a meaningful result and is
-used in places where no result is returned. Technically, `void` is
-a function that accepts any value and evaluates to `false`.
+`void` 자료형은 유의미한 결과가 없음을 의미하며, 결과값이 반환되지 않는 경우에 쓰입니다. 기술적으로, `void` 는 어떤 값이든 받아서 `false` 로 평가하는 함수입니다.
 
-This design allows a function with return type `void` to have a body
-that evaluates to any type, while ensuring that callers cannot use
-the result. The body passes the value it produces to `void`, which
-discards it and returns `false`.
+이런 디자인은 반환 자료형이 `void` 인 함수가 어떤 자료형으로든 평가될 수 있는 body 부분을 가질 수 있게 해주며, 동시에 그 함수를 호출한 쪽에서 그 결과를 쓸 수 없도록 보장합니다. 이와 같은 함수의 body 부분은 그것이 생성한 값을 `void` 로 보내고, 그 `void` 는 받은 값을 폐기한 뒤 `false` 를 반환합니다.
 
-A function whose purpose is to perform an effect, rather than compute
-a value, has return type `void`.
+값을 계산하는게 아니라 effect 를 시현하는게 목적인 함수는 `void` 반환 자료형을 갖습니다.
 
 <!--versetest-->
 <!-- 60 -->
@@ -1117,8 +1111,8 @@ LogMessage(Msg:string) : void =
     Print(Msg)
 ```
 
-Here, `LogMessage` performs an action (printing) but does not return a
-result. The `void` return type makes that explicit.
+위에서, `LogMEssage` 는 (printing) 이라는 행동을 수행하지만, 그 값을 반환하지는 않습니다. 반환 자료형 `void` 가 그것을 명시적으로 보여줍니다.
+
 
 ### void, true, tuple() and false
 
