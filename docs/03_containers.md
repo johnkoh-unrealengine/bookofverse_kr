@@ -1,44 +1,45 @@
-# Container Types
+# Container 유형들
 
-Verse has five container types. An optional (`?t`) holds either a value or nothing. A tuple groups a fixed number of values that may have different types. An array (`[]t`) holds any number of values of one type, with indexed access. A map (`[k]v`) associates keys with values. A `weak_map` is a map that does not keep its keys alive, and is the basis for persistent storage.
+Verse 에는 다섯 가지 container 유형이 있습니다. optional (`?t`) 은 값을 보관할 수도 있고 아무 값도 보관하지 않을 수도 있습니다. tuple 은 자료형이 서로 다를 수 있는 고정된 갯수의 값을 그룹화 합니다. array (`[]t`) 는 한 종류의 자료형 값을 몇 개든 가질 수 있고, index 를 이용해서 그 값에 접근할 수 있습니다. map (`[k]v`) 은 key 와 값을 연결합니다. `weak_map` 은 key 를 보존하지 않는 방식의 map 이고, 이는 영구 저장 방식의 근간이 됩니다.
+
 
 ## Optionals
 
-An optional is an immutable container that either holds a value of type `t` or nothing at all. The type is written `?t`. Optionals are useful whenever a value may or may not be present, such as when looking up a key in a map or calling a function that can fail. By making this possibility explicit in the type, Verse allows programmers to handle "no result" situations directly and consistently, instead of relying on ad hoc error codes or special values.
+optional 은 변경할 수 없는(immutable) container 입니다. 이는 `t` 자료형 값을 보관하거나, 아니면 아무것도 보관하지 않습니다. 이 자료형은 `?t` 로 표기합니다. Optional 은 값이 존재할 수도 있고 존재하지 않을 수도 있는 경우에 유용합니다. (1) map 에서 key 를 조회하는 경우 또는 (2) 실패할 수 있는 함수를 call 하는 경우가 그와 같은 경우에 해당합니다. 자료형 자체에 이와 같은 가능성을 명시적으로 표시함으로써, Verse 는 프로그래머들에게 "결과 없음" 에 해당하는 경우들에 대한 직접적이고 지속적인 제어 권한을 부여합니다. 그럼으로써 ad hoc error codes[^AdHocErorrCodes] 또는 special values[^SpecialValues] 에 대한 의존성을 없앨 수 있습니다.
 
-You can create a non-empty optional with `option{...}`, which wraps a value into an optional. For example:
+`option{...}` 를 쓰면 비어있지 않은 optional 을 쓸 수도 있습니다. 이를 이용하면 사용하려는 값의 자료형을 optional 도 포장할 수 있습니다. 다음은 그 예입니다 :
 
 <!--versetest-->
 <!-- 01 -->
 ```verse
-A:?int = option{42}    # an optional containing the integer 42
+A:?int = option{42}    # integer 42 를 보관하는 optional
 ```
 
-If you want to represent "no value," you use the special constant `false`. This is how Verse spells the empty optional:
+"값 없음" 을 표시하고 싶으신 경우, `false` 라는 특별한 상수를 쓰시면 됩니다. 이것은 Verse 가 비어있는 optional 을 표시하는 방식입니다 :
 
 <!--versetest-->
 <!-- 02 -->
 ```verse
-var B:?int = false     # this optional has no element
-B = false              # still empty
+var B:?int = false     # 이 optional 은 element 가 없습니다
+B = false              # 여전히 비어있습니다
 ```
 
-To extract the element of an optional, you write `?` after the optional expression. This produces a `<decides>` expression that succeeds if the optional has an element and fails otherwise. For example:
+optional 에서 element 를 추출하려면, optional 표현식 뒤에 `?` 를 쓰시면 됩니다. 이것은 `<decides>` 라는 표현식을 생성합니다. 그렇게 생성된 표현식은 optional 이 element 를 가지고 있으면 성공으로 처리되고, element 를 가지고 있지 않으면 fail 로 처리됩니다. 예를 들면 다음과 같습니다 :
 
 <!--versetest-->
 <!-- 03 -->
 ```verse
 A:?int = option{42}
-A? + 2 = 44            # succeeds with 44 because A contains 42
+A? + 2 = 44            # A 가 42 를 보관하고 있기 때문에 성공으로 처리되고, 44 를 반환합니다
 ```
 
-If `A` had been `false`, then the attempt to use `A?` would fail and so would the whole computation. A failing case makes this clearer:
+만약 `A` 가 `false` 였다면, `A?` 를 사용하려는 시도는 fail 로 처리되었을 것이고, 전체 연산도 fail 로 처리되었을 것입니다. 다음의 fail 로 처리되는 예시가 이를 확실히 보여줍니다 :
 
 <!--versetest-->
 <!-- 04 -->
 ```verse
 B:?int = false
-not B?                 # fails because B is false and has no element
+not B?                 # B 가 false 이고 아무런 element 도 가지고 있지 않으므로 fail 로 처리됩니다
 ```
 
 This shows how Verse integrates optionals tightly with the effect system: the presence or absence of a value can cause an entire computation to succeed or fail.
@@ -1370,3 +1371,7 @@ not GameData[2]
 ```
 
 This applies to complete map replacements (for local variables), individual entries, and updates that reach inside a stored value.
+
+
+[^AdHocErorrCodes]: 오류나 실패 상황을 처리하기 위해 개발자가 임의로 정해 놓은 오류 코드들을 말합니다.
+[^SpecialValues]: 일반적인 데이터 값과 별도로, 특정 상황을 나타내기 위해 예약하거나 약속한 값을 말합니다. 예를 들어, if 문을 이용한 index 조회에서 return 값으로 지정된 -1 은 그러한 index 가 없음을 나타내기 위해 관례적으로 사용하는 special value 입니다. 
