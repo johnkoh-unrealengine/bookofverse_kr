@@ -42,9 +42,9 @@ B:?int = false
 not B?                 # B 가 false 이고 아무런 element 도 가지고 있지 않으므로 fail 로 처리됩니다
 ```
 
-This shows how Verse integrates optionals tightly with the effect system: the presence or absence of a value can cause an entire computation to succeed or fail.
+이는 Verse 가 어떻게 effect 의 시스템 안에 optional 을 긴밀하게 통합하고 있는지 보여줍니다 : 값의 존재와 부존재 여부에 따라 전체 연산의 성공 또는 실패 처리가 결정되는 것입니다.
 
-The `option{...}` form also works in the opposite direction. When you have a computation with the `<decides>` effect, wrapping it in `option{...}` converts it to an optional. On success you get a non-empty optional; on failure you get `false`:
+`option{...}` 형식은 반대 방향으로도 작동합니다. `<decides>` 효과를 갖는 연산을 `optional{...}` 로 포장하면, 그 자료형이 optional 이 됩니다. 성공으로 처리되면 비어있지 않은 optional 을 얻게 되고, 실패로 처리되면 `false` 를 얻게 됩니다 :
 
 <!--versetest-->
 <!-- 05 -->
@@ -55,21 +55,21 @@ MaybeAFloat := option{GetAFloatOrFail[]}
 MaybeAFloat? = 3.14
 ```
 
-The two are inverses: `?` turns an optional into a `<decides>` expression, and `option{...}` turns a `<decides>` expression into an optional.
+다음의 둘은 서로 반대입니다 : `?` 는 optional 을 `<decides>` 표현식으로 바꾸고, `option{...}` 은 `<decides>` 표현식을 optional 로 바꿉니다.
 
-Although an optional value itself is immutable, you can keep one in a variable and change which optional the variable points to. The keyword `set` is used for this:
+optional 값 자체는 immutable(바꿀 수 없는 값) 입니다. 하지만 변수 안에 optional 을 보관해둔 뒤, 그 변수가 가리키는 optional 을 변경할 수는 있습니다. `set` 이라는 keyword 가 이를 위해 쓰입니다 : 
 
 <!--versetest-->
 <!-- 06 -->
 ```verse
 var C:?int = false
-set C = option{2}      # C now refers to an optional containing 2
-C? = 2                 # succeeds, since C is not empty
+set C = option{2}      # C 가 이제 2 를 보관하고 있는 optional 을 참조합니다
+C? = 2                 # C 가 비어있지 않기 때문에 성공으로 처리됩니다
 ```
 
-This ability is useful whenever you want to track success or failure over time, such as gradually computing a result and updating the variable only when you succeed.
+이 능력은 시간에 걸쳐서 성공과 실패 처리 여부를 추적하는데 유용합니다. 점진적으로 결과를 연산하다가 성공 처리될 때에만 변수를 업데이트 하는 경우가 그와 같은 경우의 예입니다.
 
-A common use case is searching for something that may or may not be there. Imagine a function `FindIndex` that looks through an array of integers and returns the index of the element you want. If the element exists, the function returns `option{index}`; if not, it returns `false`. The caller can then safely decide what to do:
+흔한 사용례는 지정된 변수에 저장되어 있을 수도 있고, 저장되어 있지 않을 수도 있는 대상을 찾는 경우 입니다. `FindIndex` 라는 함수가 integer 들로 구성된 array 를 조회하고, 당신이 원하는 index 의 element 를 반환한다고 가정 해보세요. 그 element 가 존재한다면 그 함수는 `option{index}` 을 반환합니다. 그리 만약 그 element 가 존재하지 않는다면 `false` 를 반환합니다. 이로써 그 함수를 호출한 측에서 무엇을 할지 안전하게 결정할 수 있게 되는 것입니다 :
 
 <!--versetest-->
 <!-- 07 -->
@@ -80,14 +80,14 @@ FindIndex(Values:[]int, Target:int):?int =
     return false
 
 Found := FindIndex(array{10, 20, 30}, 20)
-Found? = 1                  # unwraps the optional
+Found? = 1                  # optional 을 unwrap 합니다
 
 Missing := FindIndex(array{10, 20, 30}, 99)
-not Missing?                # nothing to unwrap
+not Missing?                # unwrap 할 대상이 없습니다
 ```
 
-The return type `?int` states in the signature that the search may not
-find anything, so callers cannot forget to handle that case.
+반환 자료형인 `?int` 는 그 조회가 아무것도 탐지하지 못할 수도 있음을 signature 에 명시하므로, 호출하는 쪽에서 해당 상황에 대한 처리를 누락할 수 없습니다.
+
 
 ## Tuple
 
