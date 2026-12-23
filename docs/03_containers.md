@@ -91,10 +91,11 @@ not Missing?                # unwrap 할 대상이 없습니다
 
 ## Tuple
 
-A tuple is a container that groups two or more values. Unlike arrays, Tuples allow you to combine values of mixed types and treat them as a unit. The elements of a tuple appear in the order in which you list them, and you access them by their position, called the index. Because the number of elements is always known at compile time, a tuple is both simple to create and safe to use.
+Tuple 은 둘 이상의 값을 묶는 container 입니다. array 와 달리, tuple 은 자료형이 서로 다른 여러 값들을 조합하고, 그것들을 하나의 단위로 다룰 수 있습니다. Tuple 의 element 는 나열한 순서대로 배치되고, index 라고 불리는 그 위치 정보를 이용해서 접근할 수 있습니다. Tuple 은 element 의 갯수를 compile time 중 언제든 알 수 있기 때문에, 간단하게 생성하고, 안전하게 쓸 수 있습니다.
 
-The term *tuple* is a back formation from *quadruple*, *quintuple*, *sextuple*, and so on. Conceptually, a tuple is like an unnamed data structure with ordered fields, or like a fixed-size array where each element may have a different type.
+*tuple* 이라는 용어는 *quadruple*, *quintuple*, *sextuple* 등에서 만들어진 것입니다. 개념적으로 tuple 은 (1) 순서가 정해진 field[^Field] 들에 채워진 이름이 지정되지 않은 데이터 구조, 또는 (2) 크기가 고정되어 있으며 각 element 의 자료형이 다를 수 있는 array 와 같습니다.
 
+괄호 안에 쉼표로 구분된 표현식 목록을 넣음으로써 tuple literal 을 쓸 수 있습니다. 예를 들면 다음과 같습니다 :
 Write a tuple literal by enclosing a comma-separated list of expressions in parentheses. For example:
 
 <!--versetest-->
@@ -103,15 +104,18 @@ Write a tuple literal by enclosing a comma-separated list of expressions in pare
 Tuple1 := (1, 2, 3)
 ```
 
-The order of elements matters, so `(3, 2, 1)` is a completely different value. Since tuples allow mixed types, you might write:
+각 element 들의 순서는 고려되어야 합니다. 그러므로, `(3, 2, 1)` 은 완전히 다른 값입니다. Tuple 에는 여러 자료형을 섞어 쓸 수 있기 때문에, 다음처럼 쓸 수도 있습니다 :
 
 <!--versetest-->
 <!-- 09 -->
 ```verse
 Tuple2 := (1, 2.0, "three")
+
+# *역자 주*
+# 세 element 의 자료형이 각각 순서대로 int, float, string 입니다. 
 ```
 
-Tuples can also nest inside each other:
+한 Tuple 을 다른 Tuple 의 element 로 쓸 수도 있습니다 :
 
 <!--versetest-->
 <!-- 10 -->
@@ -1374,4 +1378,5 @@ This applies to complete map replacements (for local variables), individual entr
 
 
 [^AdHocErorrCodes]: 오류나 실패 상황을 처리하기 위해 개발자가 임의로 정해 놓은 오류 코드들을 말합니다.
-[^SpecialValues]: 일반적인 데이터 값과 별도로, 특정 상황을 나타내기 위해 예약하거나 약속한 값을 말합니다. 예를 들어, if 문을 이용한 index 조회에서 return 값으로 지정된 -1 은 그러한 index 가 없음을 나타내기 위해 관례적으로 사용하는 special value 입니다. 
+[^SpecialValues]: 일반적인 데이터 값과 별도로, 특정 상황을 나타내기 위해 예약하거나 약속한 값을 말합니다. 예를 들어, if 문을 이용한 index 조회에서 return 값으로 지정된 -1 은 그러한 index 가 없음을 나타내기 위해 관례적으로 사용하는 special value 입니다.
+[^Field]: 필드. 값을 담는 자리를 말합니다. 예를 들어, Tuple1 := (1, 2, 3) 에서는 총 3 개의 field 가 있고, 각각 1, 2, 3 이라는 값이 배정되어 있습니다.
