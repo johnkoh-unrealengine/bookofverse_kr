@@ -123,11 +123,11 @@ Tuple2 := (1, 2.0, "three")
 X:tuple(int,tuple(int,float,string),string) = (1, (10, 20.0, "thirty"), "three")
 ```
 
-Tuples are useful when you want to return multiple values from a function or when you want a lightweight grouping of values without the overhead of defining a struct or class. Write the type of a tuple with the `tuple` keyword followed by the types of the elements, but in most cases the compiler can infer it. For instance, you can write `MyTuple : tuple(int, float, string) = (1, 2.0, "three")`, or simply `MyTuple := (1, 2.0, "three")` and let the compiler deduce the type.
+Tuple 은 함수에서 여러 값을 return 받고 싶을 때 유용합니다. 또, struct 또는 class 를 정의할 때 발생하는 overhead[^Overhead] 없이 여러 값들을 경량화된 그룹으로 묶고 싶을 때도 유용합니다. Tuple 자료형은 `tuple` 이라는 keyword 뒤에 각 element 의 자료형들을 씀으로써 입력할 수 있습니다. 하지만 대부분의 경우 컴파일러가 이를 추론하기도 합니다. 예를 들어, `MyTuple : tuple(int, float, string) = (1, 2.0, "three")` 라고 쓸 수도 있지만, 더 간단히 `MyTuple := (1, 2.0, "three")` 라고 쓰고, 자료형은 컴파일러가 추론하도록 할 수 있습니다.
 
-Access the elements of a tuple using a zero-based index operator written with parentheses. If `MyTuple := (1, 2.0, "three")`, then `MyTuple(0)` is the integer `1`, `MyTuple(1)` is the float `2.0`, and `MyTuple(2)` is the string `"three"`. Because the compiler knows the number of elements in every tuple, tuple indexing cannot fail: any attempt to use an out-of-bounds index results in a compile-time error.
+Tuple 의 element 에 접근하려면 괄호와 함께 쓰이면서 0 부터 시작하는 index operator 를 이용합니다. 만약 대상이 되는 Tuple 이 `MyTuple := (1, 2.0, "three")` 라면, `MyTuple(0)` 은 integer `1` 이고, `MyTuple(1)` 은 float `2.0` 이고, `MyTuple(2)` 은 `"three"` 입니다. 컴파일러가 모든 tuple 내부의 element 갯수를 알고 있기 때문에, tuple 의 indexing 은 실패로 처리될 수 없습니다 : 그러므로, 범위를 벗어난 index 에 대한 모든 접근은 compile-time error 로 처리됩니다.
 
-Another feature of tuples is *expansion*. When you pass a tuple to a function as a single argument, Verse automatically expands its elements as if the function had been called with each element separately. For example:
+Tuple 의 또 다른 기능은 *확장(expansion)* 입니다. 어떤 함수에 Tuple 을 단독 인자로 넘기면, Verse 는 마치 각 element 가 개별적으로 전달되어 그 함수를 호출한 것처럼 자동으로 그 tuple 의 element 수를 확장합니다. 예를 들면 다음과 같습니다 :
 
 <!--versetest-->
 <!-- 11 -->
@@ -135,12 +135,13 @@ Another feature of tuples is *expansion*. When you pass a tuple to a function as
 Describe(Count:int, Name:string):string = "{Count} {Name}"
 
 MyTuple := (1, "two")
-Describe(MyTuple) = "1 two"   # expands to Describe(1, "two")
+Describe(MyTuple) = "1 two"   # Describe(1, "two") 로 확장됩니다
 ```
 
-Tuples also play a role in structured concurrency. The `sync` expression produces a tuple of results, allowing several computations that unfold over time to be evaluated simultaneously. In this way, tuples provide not only a convenient grouping mechanism but also a foundation for composing concurrent computations.
+Tuple 은 structured concurrency[^StructuredConcurrency] 확보에도 중요한 역할을 합니다. `sync` 표현식은 여러 result 들로 이뤄진 tuple 을 생성하고, 시간의 흐름에 따라 전개되는 여러 연산들이 동시에 평가될 수 있도록 해줍니다. 이와 같은 방식으로, tuple 은 편리한 그룸화 매커니즘을 제공할 뿐 아니라, 동시성 연산을 구성하기 위한 기반도 제공합니다.
 
-Tuples can also be automatically converted to arrays when used with array concatenation operators `+` and `+=`. See [From Tuples to Arrays](#from-tuples-to-arrays) for more details.
+또, Tuple 은 array 연결 operator 인 `+` 와 `+=` 를 이용하면 자동으로 array 로 변환될 수 있습니다. 자세한 내용은 [From Tuples to Arrays](#from-tuples-to-arrays) 를 확인하세요. 
+
 
 ## Arrays
 
@@ -1380,3 +1381,5 @@ This applies to complete map replacements (for local variables), individual entr
 [^AdHocErorrCodes]: 오류나 실패 상황을 처리하기 위해 개발자가 임의로 정해 놓은 오류 코드들을 말합니다.
 [^SpecialValues]: 일반적인 데이터 값과 별도로, 특정 상황을 나타내기 위해 예약하거나 약속한 값을 말합니다. 예를 들어, if 문을 이용한 index 조회에서 return 값으로 지정된 -1 은 그러한 index 가 없음을 나타내기 위해 관례적으로 사용하는 special value 입니다.
 [^Field]: 필드. 값을 담는 자리를 말합니다. 예를 들어, Tuple1 := (1, 2, 3) 에서는 총 3 개의 field 가 있고, 각각 1, 2, 3 이라는 값이 배정되어 있습니다.
+[^Overhead]: 간접비. 본래 작업(데이터 전송, 함수 실행 등) 외에 그 작업을 처리, 보호, 관리하느라 추가로 드는 시간, 메모리, 대역폭, CPU 비용을 말합니다.
+[^StructuredConcurrency]: 구조적 동시성. 동시에 실행되는 작업들의 생명주기를 구조적으로 관리하는 프로그래밍 방식을 말합니다. 예를 들어 연산 A, B, C 가 있는 경우, 순차적 프로그래밍 방식에서는 A 연산이 끝난 다음 B 를, B 연산이 끝난 다음 C 를 연산하고, C 연산이 끝나는 순간 결과를 냅니다. 이와 달리, 동시성이 확보된 프로그래밍 방식에서는 A, B, C 를 모두 동시에 연산하고, 가장 마지막에 연산이 종료된 순간 결과를 냅니다. 구조적 동시성 프로그래밍 방식에서는 이들 연산의 부모 역할을 맡은 작업이 그들 하위 작업들을 반영한 결과를 관리합니다.
