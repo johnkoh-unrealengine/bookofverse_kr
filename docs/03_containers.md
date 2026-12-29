@@ -145,13 +145,13 @@ Tuple 은 structured concurrency[^StructuredConcurrency] 확보에도 중요한 
 
 ## Arrays
 
-An array is an immutable container that holds zero or more values of the same type `t`. The elements of an array are ordered, and each can be accessed by a zero-based index. Write arrays with square brackets in their type, for example `[]int` or `[]float`, and create them with the `array{...}` literal form. For instance, `A : []int = array{}` creates an empty array, while `B : []int = array{1, 2, 3}` creates an array of three integers. Accessing elements by index is a failable operation: `B[0]` succeeds with the value `1`, while `B[10]` fails because the index is out of bounds.
+Array 는 동일한 자료형 `t` 값을 0 개 이상 가질 수 있으며, 변경할 수 없는 container 입니다. Array 의 element 들은 순서를 가지며, 0 부터 시작하는 index 를 이용해서 각 element 에 접근할 수 있습니다. `[]int` 나 `[]float` 처럼, 대괄호와 element 들의 자료형을 이용해서 array 들을 표현하고, literal 형식으로는 `array{...}` 처럼 씁니다. 예를 들면, `A : []int = array{}` 는 비어있는 array 를 만들고, `B : []int = array{1, 2, 3}` 는 integer 세 개로 이뤄진 array 를 만듭니다. Index 를 이용해서 element 에 접근하는 것은 실패 처리될 수 있는 연산입니다 : 앞선 Array B 를 예로 들면, `B[0]` 는 값 `1` 을 반환하며 성공 처리 되지만, `B[10]` 은 범위 내에 그 index 가 없기 때문에 실패 처리됩니다.
 
-Arrays can be concatenated with the `+` operator, and when declared as `var` they can be extended with the shorthand operator `+=`. For example, `var C:[]int= B + array{4}` gives `C` the value `array{1,2,3,4}`, and `set C += array{5}` updates it to `array{1,2,3,4,5}`. Tuples can also be used directly with these operators, and will be automatically converted to arrays. The length of an array is available through the `.Length` member, so `C.Length` here would be `5`. Elements are always stored in the order they are inserted, and indexing starts at `0`. Thus `array{10,20,30}[0]` is `10`, and the last valid index of any array is always one less than its length.
+Array 들 끼리는 `+` operator 로 이어 붙일 수 있습니다. 또, `var` 로 선언된 경우에는 축약형 operator 인 `+=` 로 연장할 수 있습니다. 예를 들어, `var C:[]int= B + array{4}` 와 같이 적으면 `C` 는 `array{1,2,3,4}` 가 됩니다. 이어서 `set C += array{5}` 라고 적으면 `C` 는 `array{1,2,3,4,5}` 가 됩니다. 이들 operator 들은 tuple 에도 바로 쓸 수 있고, 그렇게 한 경우에는 자동으로 array 로 변환됩니다. Array 의 길이는 `.Length` member 로 접근해 쓸 수 있습니다. 그러니까, 이 예에서 `C.Length` 는 `5` 를 반환합니다. Element 들은 언제나 그것들이 기입된 순서대로 저장되며, indexing 은 `0` 부터 시작됩니다. 그러므로 `array{10,20,30}[0]` 는 `10` 이고, 모든 array 의 마지막 유효한 index 는 언제나 그 length 값보다 1 작습니다.
 
-Although arrays themselves are immutable, variables declared with `var` can be reassigned to new arrays, or can appear to have their elements changed. For example, `var D:[]int = array{1,2,3}` allows the update `set D[0] = 3`, after which `D` will hold `array{3,2,3}`. What actually happens is that Verse creates a brand new array under the hood, with the specified element updated. In effect, `set D[0] = 3` is compiled into `set D = array{3,D[1],D[2]}`. The old array continues to exist if another variable was referencing it, which means that if `A` and `B` both start as `array{1}` and we update `A[0]`, then `A` and `B` will diverge: `A[0]` is now `2` while `B[0]` is still `1`.
+Array 자체는 내용을 변경할 수 없지만, `var` 로 선언된 변수는 새 array 를 다시 할당 받을 수 있어서, 그 element 들이 변경된 것으로 보일 수 있습니다. 예를 들어, `var D:[]int = array{1,2,3}` 는 `set D[0] = 3` 와 같이 업데이트 할 수 있고, 그 결과 `D` 는 `array{3,2,3}` 가 됩니다. 이렇게 했을 때 실제로 진행되는 것은 Verse 가 특정된 element 를 반영하여 내부적으로 아예 새로운 array 를 만들어 내는 것입니다. 그러니까 사실상, `set D[0] = 3` 는 `set D = array{3,D[1],D[2]}` 로 컴파일 됩니다. 기존의 array 는 다른 변수가 그것을 참조하고 있는 경우에는 계속 잔존합니다. 예를 들어, 만약 `A` 와 `B` 가 모두 `array{1}` 인 상태에서 `A[0]` 를 업데이트 한다면, `A` 와 `B` 가 서로 달라지게 됩니다. 이 경우 `A[0]` 는 이제 `2` (*역자 주* - 앞서 A[0] 를 2 로 변경한다는 코드가 달리 없으므로, 반드시 2 여야 하는 것은 아닙니다. 단지 무엇으로 변경하든 그 변경한 값으로 변경되므로, 업데이트 한 `A` 와 업데이트 하지 않은 `B` 의 0 번 index 값이 서로 달라지게 된다는 것이 이 문장의 의미입니다.) 이고, `B[0]` 는 여전히 `1` 입니다. 
 
-Arrays are useful whenever you want to store multiple values of the same type, such as a list of players in a game: `Players:[]player = array{Player1,Player2}`. Access is by index, for example `Players[0]` is the first player. Since indexing is failable, it is often combined with `if` expressions or iteration. For instance, the following code safely prints out every element of an array:
+Array 는 자료형이 같은 여러 값들을 저장하고자 하는 경우에 유용합니다. `Players:[]player = array{Player1,Player2}` 와 같이 플레이어의 목록을 만드는 경우가 그 예입니다. 배열의 element 에는 index 로 접근할 수 있고, 예를 들어 `Players[0]` 는 첫번째 플레이어를 가리킵니다. Indexing 이 실패로 처리될 수 있기 때문에, array 는 종종 `if` 표현식이나 반복문과 함께 쓰입니다. 예를 들면, 다음의 코드는 array 의 모든 element 들을 안전하게 출력합니다 : 
 
 <!--versetest-->
 <!-- 12 -->
@@ -162,7 +162,7 @@ for (Index := 0..ExampleArray.Length - 1):
         Print("{Element} in ExampleArray at index {Index}")
 ```
 
-produces
+위 코드의 결과는 아래와 같습니다.
 
 ```
 10 in ExampleArray at index 0
