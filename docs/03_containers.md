@@ -170,7 +170,7 @@ for (Index := 0..ExampleArray.Length - 1):
 30 in ExampleArray at index 2
 ```
 
-Because arrays are values, "changing" them always means replacing the old array with a new one. With `var` this feels natural, since variables can be reassigned. For example, you can concatenate arrays and then update an element:
+Array 는 값이기 때문에, 그것을 "바꾼다" 는 것은 언제나 기존의 array 를 새 array 로 교체하는 것을 의미합니다. `var` 를 살펴보면 이것을 자연스럽게 이해할 수 있습니다. 변수는 재할당 될 수 있기 때문입니다. 예를 들면, array 들을 이어 붙인 뒤, element 를 갱신할 수 있습니다 : 
 
 <!--versetest-->
 <!-- 13 -->
@@ -182,27 +182,27 @@ if (set Array2[1] = 77) {}
 Array2 = array{10, 77, 12, 20, 21, 22, 30, 31}
 ```
 
-After this code runs, iterating through `Array2` prints `10, 77, 12, 20, 21, 22, 30, 31`.
+이 코드를 실행하고 `Array2` 를 iterating[^Iterating] 하면 `10, 77, 12, 20, 21, 22, 30, 31` 가 출력됩니다.
 
-Tuples can be used directly with the `+` and `+=` operators on arrays, and will be automatically converted to arrays. This provides a concise way to add multiple elements without wrapping them in `array{...}`:
+Tuple 은 `+` 와 `+=` 를 이용해서 array 에 직접 쓰일 수 있으며, 이 경우 자동으로 array 로 환됩니다. 이것은 `array{...}` 형태로 감싸지 않고도 여러 element 들을 추가할 수 있는 간결한 방법입니다 :
 
 <!--versetest-->
 <!-- 14 -->
 ```verse
 var Values:[]int = array{1, 2, 3}
 
-# Concatenate using a tuple - automatically converted to array
+# Tuple 을 이용한 연장 - 자동으로 array 로 변환됩니다
 set Values = Values + (4, 5, 6)
 
-# Shorthand form also works with tuples
+# 축약형 역시 tuple 과 잘 작동합니다
 set Values += (7, 8, 9)
 
 Values = array{1, 2, 3, 4, 5, 6, 7, 8, 9}
 ```
 
-This tuple-to-array conversion with operators is distinct from tuple expansion in function calls. With operators, the tuple elements are added to the array as individual items, just as if you had written `array{4, 5, 6}`.
+Operator 에 의한 Tuple 의 array 로의 변환은 함수 호출시의 tuple 연장과는 구분됩니다. Operator 를 거치면, tuple 의 element 들은 array 에 개별적인 item 으로써 추가되고, 이것은 애초에 `array{4, 5, 6}` 으로 입력한 것과 같습니다.
 
-Arrays can also be nested to form multi-dimensional structures, similar to rows and columns of a table. For example, the following creates a two-dimensional 4×3 array of integers:
+표(Table)의 행(rows) 및 열(columns) 와 마찬가지로, Array 는 다중 차원 구조를 구현하기 위해 중첩될 수도 있습니다. 예를 들면, 아래의 코드는 integer 들로 구성된 2차원 4x3 array 를 생성합니다 : 
 
 <!--versetest-->
 <!-- 15 -->
@@ -215,9 +215,14 @@ Example : [][]int =
 
 Example[0] = array{1, 2, 3}
 Example[3] = array{10, 11, 12}
+
+# *역자 주*
+# 흔히 보는 '표' 로 보자면, 위에서 Row := 0..3 은 각 행의 Header 역할을 하고, Column := 0..2 는 각 열의 Header 역할을 합니다.
+# for 표현식은 반복할 때마다 본문의 마지막 표현식이 만들어 내는 결과값을 하나씩 모아 배열로 반환합니다.
+# 즉, 본문에서 Counter 라는 변수를 Set 하는 것 이외에도, 그 Set 한 값을 배열의 element 로 만듭니다.
 ```
 
-This array can be visualized as
+이 array 를 시각화 하면 다음과 같습니다
 
 ```
 Row 0:  1  2  3
@@ -226,7 +231,7 @@ Row 2:  7  8  9
 Row 3: 10 11 12
 ```
 
-and is accessed with two indices: `Example[0][0]` is `1`, `Example[0][1]` is `2`, and `Example[1][0]` is `4`. You can loop through all rows and columns with nested iteration. Arrays in Verse are not restricted to rectangular shapes: each row can have a different length, producing a jagged structure. For example,
+이 값들에는 index 를 두 개 사용해서 접근할 수 있습니다. 예를 들면, `Example[0][0]` 은 `1` 이고, `Example[0][1]` 은 `2` 이고, `Example[1][0]` 은 `4` 입니다. 중첩적 iteration 을 이용해서 모든 행과 열에 접근할 수 있습니다. Verse 의 array 는 사각형 모양으로 제한되어 있지 않습니다. 각 행은 길이가 다를 수 있고, 들쭉날쭉한 구조를 만들 수 있습니다. 예를 들면 다음과 같습니다 :
 
 <!--versetest-->
 <!-- 16 -->
@@ -238,11 +243,20 @@ Example : [][]int =
 
 Example[0] = array{0}
 Example[3] = array{0, 3, 6, 9}
+
+
+# *역자 주*
+# 위 array 를 시각화 하면 다음과 같습니다
+#         Column 0    Column 1    Column 2    Column 3
+# Row 0      0         열 없음     열 없음      열 없음
+# Row 1      0           1        열 없음      열 없음
+# Row 2      0           2           4         열 없음
+# Row 3      0           3           6            9
 ```
 
-produces a triangular array with rows of increasing length: row 0 has a single `0`, row 1 has `0, 1`, row 2 has `0, 2, 4`, and row 3 has `0, 3, 6, 9`.
+위와 같이, 행의 길이가 점차 증가하는 삼각형 모양의 array 를 만들 수 있습니다 : 0 행은 `0` 만을 갖고, 1 행은 `0, 1` 을 갖고, 2 행은 `0, 2, 4` 를 갖고, 3 행은 `0, 3, 6, 9` 를 갖습니다.
 
-Nested arrays with complex initialization work naturally as class field defaults:
+Complex initialization[^ComplexInitialization] 과정을 거치는 중첩 array 도 class field[^ClassField] 의 기본값으로 자연스럽게 사용할 수 있습니다 :
 
 <!--versetest-->
 <!-- 17 -->
@@ -1383,3 +1397,6 @@ This applies to complete map replacements (for local variables), individual entr
 [^Field]: 필드. 값을 담는 자리를 말합니다. 예를 들어, Tuple1 := (1, 2, 3) 에서는 총 3 개의 field 가 있고, 각각 1, 2, 3 이라는 값이 배정되어 있습니다.
 [^Overhead]: 간접비. 본래 작업(데이터 전송, 함수 실행 등) 외에 그 작업을 처리, 보호, 관리하느라 추가로 드는 시간, 메모리, 대역폭, CPU 비용을 말합니다.
 [^StructuredConcurrency]: 구조적 동시성. 동시에 실행되는 작업들의 생명주기를 구조적으로 관리하는 프로그래밍 방식을 말합니다. 예를 들어 연산 A, B, C 가 있는 경우, 순차적 프로그래밍 방식에서는 A 연산이 끝난 다음 B 를, B 연산이 끝난 다음 C 를 연산하고, C 연산이 끝나는 순간 결과를 냅니다. 이와 달리, 동시성이 확보된 프로그래밍 방식에서는 A, B, C 를 모두 동시에 연산하고, 가장 마지막에 연산이 종료된 순간 결과를 냅니다. 구조적 동시성 프로그래밍 방식에서는 이들 연산의 부모 역할을 맡은 작업이 그들 하위 작업들을 반영한 결과를 관리합니다.
+[^Iterating]: 순회. 배열이나 컬렉션의 요소를 하나씩 차례대로 순회하면서 접근하는 것을 의미합니다.
+[^ComplexInitialization]: 초기값을 지정하는 과정이 단순한 값 하나를 대입하는 것보다 복잡한 경우를 말합니다. var Counter : int = 10 와 같은 단순환 초기화와 달리, 중첩 array 를 초기화 하는 것과 같이 여러 요소와 구조를 조합해서 초기값을 만드는 경우를 예로 들 수 있습니다.
+[^ClassField]: 클래스 필드. 클래스 내부에 선언된 변수나 데이터를 의미합니다.
