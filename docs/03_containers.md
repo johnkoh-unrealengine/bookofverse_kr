@@ -266,7 +266,7 @@ tile := class:
     var IsOccupied:logic = false
 
 game_board := class:
-    # A 10×10 grid of tiles
+    # 10×10 크기의 격자 모양 타일
     Tiles:[][]tile =
         for (Y := 0..9):
             for (X := 0..9):
@@ -282,18 +282,18 @@ if (CenterTile := Board.GetTile[5, 5]):
     set CenterTile.IsOccupied = true
 ```
 
-When you create an empty array with `array{}`, Verse infers the element type from the variable's type annotation:
+`array{}` 를 이용해서 비어있는 array 를 만들 때, Verse 는 변수의 자료형 주석으로부터 그 element 의 자료형을 추론합니다 :
 
 <!--versetest-->
 <!-- 18 -->
 ```verse
-IntArray : []int = array{}       # Empty array of integers
-FloatArray : []float = array{}   # Empty array of floats
+IntArray : []int = array{}       # Element 의 자료형이 integer 인 비어있는 array
+FloatArray : []float = array{}   # Element 의 자료형이 float 인 비어있는 array
 ```
 
-Without a type annotation, the compiler cannot determine what type of array you want, so you must either provide the type explicitly or include at least one element that establishes the type.
+자료형 주석이 없으면 컴파일러는 사용자가 원하는 array 의 자료형이 무엇인지 결정할 수 없습니다. 따라서, 원하는 자료형을 명시적으로 지정하거나, 원하는 자료형에 해당하는 element 를 최소한 하나라도 포함해야 합니다.
 
-Arrays determine their element type from the common supertype of all elements. When you create an array with values of different but related types, Verse finds the most specific type that encompasses all elements:
+Array 는 그것을 구성하는 모든 element 들의 공통된 상위 자료형으로 그 자료형을 결정합니다. 자료형이 서로 다르지만 연관성은 있는 element 들로 array 룰 구성할 경우, Verse 는 모든 element 들을 아우를 수 있는 범위 내에서 가장 구체적인 자료형을 선택합니다 : 
 
 <!--versetest-->
 <!-- 19 -->
@@ -302,20 +302,20 @@ shape := class {}
 circle := class(shape) {}
 square := class(shape) {}
 
-# The element type is shape, the common supertype of circle and square
+# element 의 자료형은 circle 과 square 의 공통된 상위 자료형인 shape 입니다.
 Shapes : []shape = array{circle{}, square{}}
 Shapes.Length = 2
 ```
 
-This applies to any type hierarchy, including interfaces. If you mix completely unrelated types, the element type becomes `any`:
+이것은 interface 들을 포함한 모든 자료형 계층구조에 적용됩니다. 만약 서로 전혀 연관성이 없는 자료형을 섞어 쓴다면, element 의 자료형은 `any` 가 됩니다 :
 
 <!--versetest-->
 <!-- 20 -->
 ```verse
-# Array of comparable - different types sharing comparable in common
+# 자료형이 comparable 인 array - 자료형이 서로 다른 element 들 사이에 공통된 상위 자료형(comparable) 이 있습니다
 DisjointArray : []comparable = array{42, 13.37, true}
 
-# Array of any - different types with no common supertype
+# 자료형이 any 인 array - 자료형이 서로 다른 element 들 사이에 공통된 상위 자료형이 없습니다
 AnyArray : []any = array{15.61, "Message", void}
 ```
 
